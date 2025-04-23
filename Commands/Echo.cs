@@ -1,5 +1,4 @@
-﻿
-public class Echo : Command
+﻿public class Echo : Command
 {
     public Echo() :
         base("echo", "writes arguments to standard output")

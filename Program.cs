@@ -1,16 +1,29 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.IO;
 
 class Program
 {
     static void Main(string[] args)
     {
-        List<string> inputArgs = new List<string> { "Hello", "from", "EchoCommand!" };
+        List<string> inputArgs = new List<string> { "cd", "." };
+        List<string> inputArgs2 = new List<string> { "cd", "net8.0" };
 
         Echo echo = new Echo();
-
         echo.Execute(inputArgs);
 
         Console.WriteLine("EchoCommand test complete.");
+
+        Pause pause = new Pause();
+        pause.Execute(inputArgs);
+
+        Console.WriteLine("PauseCommand test complete.");
+
+        Console.WriteLine(Directory.GetCurrentDirectory());
+        Cd cd = new Cd();
+        cd.Execute(inputArgs);
+        Console.WriteLine(Directory.GetCurrentDirectory());
+        cd.Execute(inputArgs2);
+        Console.WriteLine(Directory.GetCurrentDirectory());
+
+        Console.WriteLine("CdCommand test complete.");
     }
 }
