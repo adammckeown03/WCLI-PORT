@@ -17,6 +17,11 @@ class Program
 
         Console.WriteLine("PauseCommand test complete.");
 
+        Cls cls = new Cls();
+        cls.Execute(inputArgs);
+
+        Console.WriteLine("ClsCommand test complete.");
+
         Console.WriteLine(Directory.GetCurrentDirectory());
         Cd cd = new Cd();
         cd.Execute(inputArgs);
@@ -25,5 +30,10 @@ class Program
         Console.WriteLine(Directory.GetCurrentDirectory());
 
         Console.WriteLine("CdCommand test complete.");
+
+        Whomai whomai = new Whomai();
+        whomai.Execute(inputArgs);
+
+        Console.WriteLine("WhoamiCommand test complete.");
     }
 }
