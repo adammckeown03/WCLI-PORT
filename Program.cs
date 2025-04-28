@@ -6,20 +6,18 @@ class Program
     {
         List<string> inputArgs = new List<string> { "cd", "." };
         List<string> inputArgs2 = new List<string> { "cd", "net8.0" };
+        List<string> inputArgs3 = new List<string> { "type", "WCLI-PORT.yaml" };
 
         Echo echo = new Echo();
         echo.Execute(inputArgs);
-
         Console.WriteLine("EchoCommand test complete.");
 
         Pause pause = new Pause();
         pause.Execute(inputArgs);
-
         Console.WriteLine("PauseCommand test complete.");
 
         Cls cls = new Cls();
         cls.Execute(inputArgs);
-
         Console.WriteLine("ClsCommand test complete.");
 
         Console.WriteLine(Directory.GetCurrentDirectory());
@@ -28,12 +26,15 @@ class Program
         Console.WriteLine(Directory.GetCurrentDirectory());
         cd.Execute(inputArgs2);
         Console.WriteLine(Directory.GetCurrentDirectory());
-
         Console.WriteLine("CdCommand test complete.");
 
         Whomai whomai = new Whomai();
         whomai.Execute(inputArgs);
-
         Console.WriteLine("WhoamiCommand test complete.");
+
+        Type type = new Type();
+        type.Execute(inputArgs3);
+        Console.WriteLine("TypeCommand test complete.");
+
     }
 }

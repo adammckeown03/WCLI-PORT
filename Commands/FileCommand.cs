@@ -1,6 +1,6 @@
 ﻿using System.IO;
 
-public class FileCommand //: Command
+public abstract class FileCommand : Command
 {
     private StreamReader? _file;
     private int _maxAllowedSize = 5 * 1024 * 1024;
@@ -9,15 +9,15 @@ public class FileCommand //: Command
     private int _lineCount = 0;
     private int _maxLines = 20;
 
-    public FileCommand(/*string name, string description*/) { } //:
-       // base(name, description) { }
+    protected FileCommand(string name, string description) :
+        base(name, description) { }
 
-    public bool FileExists(string path)
+    protected bool FileExists(string path)
     {
         return File.Exists(path);
     }
 
-    public bool OpenFile(string path)
+    protected bool OpenFile(string path)
     {
         if (!File.Exists(path))
         {
@@ -45,7 +45,7 @@ public class FileCommand //: Command
         }
     }
 
-    public void CloseFile()
+    protected void CloseFile()
     {
         if (_file != null)
         {
@@ -55,8 +55,10 @@ public class FileCommand //: Command
         }
     }
 
-    public void printFile(string path)
+    protected void printFile(string path)
     {
+        OpenFile(path);
+
         if (_file != null)
         {
             while ((_line = _file.ReadLine()) != null)
@@ -67,8 +69,10 @@ public class FileCommand //: Command
         CloseFile();
     }
 
-    public void printPaged (string path)
+    protected void printPaged (string path)
     {
+        OpenFile(path);
+
         if (_file != null)
         {
             while ((_line = _file.ReadLine()) != null)
@@ -89,7 +93,7 @@ public class FileCommand //: Command
             {
                 Console.Error.WriteLine($"File is empty or unreadable: {path}");
             }
-
         }
+        CloseFile();
     }
 }
