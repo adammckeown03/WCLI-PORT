@@ -14,6 +14,11 @@
         _registry["help"] = new Help(this);
     }
 
+    public bool IsBuiltIn(string name)
+    {
+        return _registry.ContainsKey(name);
+    }
+
     public Command? GetCommand(string name)
     {
         _registry.TryGetValue(name, out var command);
