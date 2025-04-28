@@ -2,12 +2,12 @@
 
 public abstract class FileCommand : Command
 {
+    protected int _maxLines = 20;
     private StreamReader? _file;
     private int _maxAllowedSize = 5 * 1024 * 1024;
     private long _size;
     private string? _line;
     private int _lineCount = 0;
-    private int _maxLines = 20;
 
     protected FileCommand(string name, string description) :
         base(name, description) { }
@@ -69,7 +69,7 @@ public abstract class FileCommand : Command
         CloseFile();
     }
 
-    protected void printPaged (string path)
+    protected void printPaged (string path, int _maxLines)
     {
         OpenFile(path);
 
@@ -80,13 +80,14 @@ public abstract class FileCommand : Command
                 Console.WriteLine(_line);
 
                 _lineCount++;
-            }
 
-            if (_lineCount % _maxLines == 0)
-            {
-                Console.WriteLine("-- More -- (press Enter to continue)");
-                Console.Out.Flush();
-                Console.ReadKey();
+
+                if (_lineCount % _maxLines == 0)
+                {
+                    Console.WriteLine("-- More -- (press Enter to continue)");
+                    Console.Out.Flush();
+                    Console.ReadKey();
+                }
             }
 
             if (_lineCount == 0)

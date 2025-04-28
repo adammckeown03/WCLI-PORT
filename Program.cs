@@ -7,6 +7,7 @@ class Program
         List<string> inputArgs = new List<string> { "cd", "." };
         List<string> inputArgs2 = new List<string> { "cd", "net8.0" };
         List<string> inputArgs3 = new List<string> { "type", "WCLI-PORT.yaml" };
+        List<string> inputArgs4 = new List<string> { "more", "WCLI-PORT.yaml" };
 
         Echo echo = new Echo();
         echo.Execute(inputArgs);
@@ -36,5 +37,8 @@ class Program
         type.Execute(inputArgs3);
         Console.WriteLine("TypeCommand test complete.");
 
+        More more = new More();
+        more.Execute(inputArgs4);
+        Console.WriteLine("MoreCommand test complete");
     }
 }
