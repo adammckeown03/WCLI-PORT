@@ -1,8 +1,8 @@
 ﻿using System.IO;
 
-public class Whomai : Command
+public class Whoami : Command
 {
-    public Whomai() :
+    public Whoami() :
         base("whoami", "displays the current user")
     {
         Console.WriteLine("whoami command created");

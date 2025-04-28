@@ -4,10 +4,13 @@ class Program
 {
     static void Main(string[] args)
     {
+        BuiltInManager manager = new BuiltInManager(); ;
+
         List<string> inputArgs = new List<string> { "cd", "." };
         List<string> inputArgs2 = new List<string> { "cd", "net8.0" };
         List<string> inputArgs3 = new List<string> { "type", "WCLI-PORT.yaml" };
         List<string> inputArgs4 = new List<string> { "more", "WCLI-PORT.yaml" };
+        List<string> inputArgs5 = new List<string> { "help" };
 
         Echo echo = new Echo();
         echo.Execute(inputArgs);
@@ -29,7 +32,7 @@ class Program
         Console.WriteLine(Directory.GetCurrentDirectory());
         Console.WriteLine("CdCommand test complete.");
 
-        Whomai whomai = new Whomai();
+        Whoami whomai = new Whoami();
         whomai.Execute(inputArgs);
         Console.WriteLine("WhoamiCommand test complete.");
 
@@ -40,5 +43,9 @@ class Program
         More more = new More();
         more.Execute(inputArgs4);
         Console.WriteLine("MoreCommand test complete");
+
+        Help help = new Help(manager);
+        help.Execute(inputArgs5);
+        Console.WriteLine("HelpCommand test completed");
     }
 }
