@@ -1,6 +1,4 @@
-﻿using System.IO;
-
-public abstract class FileCommand : Command
+﻿public abstract class FileCommand : Command
 {
     protected int _maxLines = 20;
     private StreamReader? _file;

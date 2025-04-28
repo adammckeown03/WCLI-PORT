@@ -1,6 +1,4 @@
-﻿using System.IO;
-
-public class Cd : Command
+﻿public class Cd : Command
 {
     public Cd() :
         base("cd", "changes current working directory")
@@ -25,7 +23,7 @@ public class Cd : Command
                 path = Path.GetDirectoryName(Directory.GetCurrentDirectory().ToString()) ?? Directory.GetCurrentDirectory().ToString();
             }
 
-            if (path != null || Directory.Exists(path))
+            if (path != null && Directory.Exists(path))
             {
                 Directory.SetCurrentDirectory(path);
             }

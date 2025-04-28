@@ -1,11 +1,8 @@
-﻿using System.IO;
-
-class Program
+﻿class Program
 {
     static void Main(string[] args)
     {
-        BuiltInManager manager = new BuiltInManager(); ;
-
+        /*
         List<string> inputArgs = new List<string> { "cd", "." };
         List<string> inputArgs2 = new List<string> { "cd", "net8.0" };
         List<string> inputArgs3 = new List<string> { "type", "WCLI-PORT.yaml" };
@@ -47,5 +44,12 @@ class Program
         Help help = new Help(manager);
         help.Execute(inputArgs5);
         Console.WriteLine("HelpCommand test completed");
+        */
+
+        BuiltInManager manager = new BuiltInManager();
+        CommandProcessor processor = new CommandProcessor(manager);
+        ShellEngine shell = new ShellEngine(processor, manager);
+
+        shell.run();
     }
 }

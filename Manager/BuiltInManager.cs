@@ -29,4 +29,9 @@
     {
         return _registry;
     }
+
+    public void RegisterCommand(string name, Command command)
+    {
+        _registry[name] = command;
+    }
 }

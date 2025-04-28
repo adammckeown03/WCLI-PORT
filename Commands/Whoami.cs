@@ -1,6 +1,4 @@
-﻿using System.IO;
-
-public class Whoami : Command
+﻿public class Whoami : Command
 {
     public Whoami() :
         base("whoami", "displays the current user")

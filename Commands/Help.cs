@@ -6,6 +6,7 @@ public class Help : Command
         base("help", "displays all available built-in comands")
     {
         _manager = manager;
+
         Console.WriteLine("echo command created");
     }
 

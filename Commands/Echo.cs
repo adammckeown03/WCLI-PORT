@@ -13,6 +13,6 @@
             Console.Error.WriteLine("Usage: echo <string>");
             return;
         }
-        Console.WriteLine(string.Join(" ", args));
+        Console.WriteLine(string.Join(" ", args.Skip(1)));
     }
 }
