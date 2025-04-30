@@ -3,7 +3,7 @@
     public Cd() :
         base("cd", "changes current working directory")
     {
-        Console.WriteLine("cd command created");
+        Logger.Log(Logger.LogLevel.Info, "CdCommand Created");
     }
 
     public override void Execute(List<string> args)
@@ -22,7 +22,7 @@
             {
                 if (path == ".")
                 {
-                    path = Path.GetDirectoryName(Directory.GetCurrentDirectory().ToString()) ?? Directory.GetCurrentDirectory().ToString();
+                    path = Path.GetDirectoryName(Directory.GetCurrentDirectory()) ?? Directory.GetCurrentDirectory();
                 }
 
                 if (Directory.Exists(path))

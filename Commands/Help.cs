@@ -7,7 +7,7 @@ public class Help : Command
     {
         _manager = manager;
 
-        Console.WriteLine("echo command created");
+        Logger.Log(Logger.LogLevel.Info, "EchoCommand Created");
     }
 
     public override void Execute(List<string> args)

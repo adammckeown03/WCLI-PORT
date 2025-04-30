@@ -3,7 +3,7 @@
     public Echo() :
         base("echo", "writes arguments to standard output")
     {
-        Console.WriteLine("echo command created");
+        Logger.Log(Logger.LogLevel.Info, "EchoCommand Created");
     }
 
     public override void Execute(List<string> args)

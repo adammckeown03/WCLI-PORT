@@ -3,7 +3,7 @@
     public Whoami() :
         base("whoami", "displays the current user")
     {
-        Console.WriteLine("whoami command created");
+        Logger.Log(Logger.LogLevel.Info, "WhoamiCommand Created");
     }
 
     public override void Execute(List<string> args)

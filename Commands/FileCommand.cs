@@ -19,18 +19,19 @@
 
         if (_size > _maxAllowedSize)
         {
-            Console.Error.WriteLine($"File is too large to display {path}");
+            Console.Error.WriteLine($"File is too large to display (>5mb): {path}");
             return false;
         }
 
         try
         {
             _file = new StreamReader(path);
+            Logger.Log(Logger.LogLevel.Info, "File Opened");
             return true;
         }
         catch (IOException ex)
         {
-            Console.Error.WriteLine($"Failed to open file: {path} Error {ex.Message}");
+            Console.Error.WriteLine($"Failed to open file: {path} Error: {ex.Message}");
             return false;
         }
     }
@@ -41,11 +42,11 @@
         {
             _file.Close();
 
-            Console.WriteLine("File Closed");
+            Logger.Log(Logger.LogLevel.Info, "File Closed");
         }
     }
 
-    protected void printFile(string path)
+    protected void PrintFile(string path)
     {
         OpenFile(path);
 
@@ -59,7 +60,7 @@
         CloseFile();
     }
 
-    protected void printPaged (string path, int _maxLines)
+    protected void PrintPaged (string path, int _maxLines)
     {
         OpenFile(path);
 

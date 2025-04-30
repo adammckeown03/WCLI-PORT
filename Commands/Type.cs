@@ -3,7 +3,7 @@
     public Type() :
         base("type", "displays contents of a text file")
     {
-        Console.WriteLine("type command created");
+        Logger.Log(Logger.LogLevel.Info, "TypeCommand Created");
     }
 
     public override void Execute(List<string> args)
@@ -14,6 +14,6 @@
             return;
         }
         var filePath = args[1];
-        printFile(filePath);
+        PrintFile(filePath);
     }
 }

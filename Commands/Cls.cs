@@ -3,7 +3,7 @@
     public Cls() :
         base("cls", "clears console screen")
     {
-        Console.WriteLine("cls command created");
+        Logger.Log(Logger.LogLevel.Info, "ClsCommand Created");
     }
 
     public override void Execute(List<string> args)

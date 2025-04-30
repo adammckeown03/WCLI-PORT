@@ -33,6 +33,7 @@
         else
         {
             Console.Error.WriteLine($"'{cmdName}' is not recognised as an internal command, operable program or batch file.\nType 'help' for usable commands.");
+            Logger.Log(Logger.LogLevel.Error, $"{cmdName} Unknown Command Detected");
         }
     }
 }

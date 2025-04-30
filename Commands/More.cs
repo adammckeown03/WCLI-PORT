@@ -3,7 +3,7 @@
     public More() :
         base("more", "displays 20 lines of output from text file")
     {
-        Console.WriteLine("more command created");
+        Logger.Log(Logger.LogLevel.Info, "More Command Created");
     }
 
     public override void Execute(List<string> args)
@@ -14,6 +14,6 @@
             return;
         }
         var filePath = args[1];
-        printPaged(filePath, _maxLines);
+        PrintPaged(filePath, _maxLines);
     }
 }

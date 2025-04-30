@@ -3,7 +3,7 @@ public class Pause : Command
     public Pause() :
         base("pause", "pauses the shell environment")
     {
-        Console.WriteLine("pause command created");
+        Logger.Log(Logger.LogLevel.Info, "PauseCommand Created");
     }
 
     public override void Execute(List<string> args)

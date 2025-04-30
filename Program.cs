@@ -46,6 +46,7 @@
         Console.WriteLine("HelpCommand test completed");
         */
 
+        var logger = new Logger();
         var manager = new BuiltInManager();
         var processor = new CommandProcessor(manager);
         var shell = new ShellEngine(processor, manager);

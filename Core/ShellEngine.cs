@@ -6,6 +6,8 @@
 
     public void Run()
     {
+        Logger.Log(Logger.LogLevel.Info, "Shell Loop Running");
+
         manager.RegisterCommand("quit", new Quit(this));
 
         while (_isRunning)
@@ -19,6 +21,7 @@
                 processor.ProcessInput(_inputLine);
             }
         }
+        Logger.Log(Logger.LogLevel.Info, "Shell Loop Exited");
     }
 
     public override void RequestShutdown()

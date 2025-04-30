@@ -18,7 +18,6 @@
         {
             _logFile = new StreamWriter(_logPath, append: false);
             Log(LogLevel.Info, "Log file opened successfully");
-            Console.WriteLine("opened");
         }
         catch (IOException ex)
         {
@@ -47,10 +46,8 @@
 
         try
         {
-            using (StreamWriter writer = new StreamWriter(_logPath, append: true))
-            {
-                writer.WriteLine(logMessage);
-            }
+            _logFile?.WriteLine(logMessage);
+            _logFile?.Flush();
         }
         catch (IOException)
         {

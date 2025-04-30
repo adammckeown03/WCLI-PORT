@@ -7,7 +7,7 @@
     {
         _controller = controller;
 
-        Console.WriteLine("quit command created");
+        Logger.Log(Logger.LogLevel.Info, "QuitCommand Created");
     }
 
     public override void Execute(List<string> args)
