@@ -1,6 +1,6 @@
 ﻿public class BuiltInManager
 {
-    private Dictionary<string, Command> _registry = new Dictionary<string, Command>();
+    private readonly Dictionary<string, Command> _registry = new();
 
     public BuiltInManager()
     {

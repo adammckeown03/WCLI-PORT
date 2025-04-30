@@ -13,7 +13,7 @@
             Console.Error.WriteLine("Usage: type <filename>");
             return;
         }
-        string filePath = args[1];
+        var filePath = args[1];
         printFile(filePath);
     }
 }

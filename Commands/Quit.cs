@@ -12,7 +12,7 @@
 
     public override void Execute(List<string> args)
     {
-        Console.WriteLine("quit commmand executed");
+        Console.WriteLine("quit command executed");
 
         _controller.RequestShutdown();
     }

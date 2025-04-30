@@ -3,7 +3,7 @@ public class Help : Command
     private readonly BuiltInManager _manager;
 
     public Help(BuiltInManager manager) :
-        base("help", "displays all available built-in comands")
+        base("help", "displays all available built-in commands")
     {
         _manager = manager;
 
@@ -16,7 +16,7 @@ public class Help : Command
 
         foreach (var kvp in _manager.GetAllCommands())
         {
-            Command cmd = kvp.Value;
+            var cmd = kvp.Value;
 
             Console.WriteLine($"{cmd.Name,-21} {cmd.Description}");
         }

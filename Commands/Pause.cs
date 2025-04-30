@@ -1,7 +1,7 @@
 public class Pause : Command
 {
     public Pause() :
-        base("pause", "pauses the shell enviornment")
+        base("pause", "pauses the shell environment")
     {
         Console.WriteLine("pause command created");
     }

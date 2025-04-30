@@ -1,6 +1,6 @@
-﻿class Program
+﻿internal class Program
 {
-    static void Main(string[] args)
+    private static void Main(string[] args)
     {
         /*
         List<string> inputArgs = new List<string> { "cd", "." };
@@ -29,8 +29,8 @@
         Console.WriteLine(Directory.GetCurrentDirectory());
         Console.WriteLine("CdCommand test complete.");
 
-        Whoami whomai = new Whoami();
-        whomai.Execute(inputArgs);
+        Whoami whoami = new Whoami();
+        whoami.Execute(inputArgs);
         Console.WriteLine("WhoamiCommand test complete.");
 
         Type type = new Type();
@@ -46,10 +46,10 @@
         Console.WriteLine("HelpCommand test completed");
         */
 
-        BuiltInManager manager = new BuiltInManager();
-        CommandProcessor processor = new CommandProcessor(manager);
-        ShellEngine shell = new ShellEngine(processor, manager);
+        var manager = new BuiltInManager();
+        var processor = new CommandProcessor(manager);
+        var shell = new ShellEngine(processor, manager);
 
-        shell.run();
+        shell.Run();
     }
 }

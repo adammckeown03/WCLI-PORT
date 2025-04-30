@@ -1,19 +1,11 @@
-﻿public abstract class FileCommand : Command
+﻿public abstract class FileCommand(string name, string description) : Command(name, description)
 {
     protected int _maxLines = 20;
     private StreamReader? _file;
-    private int _maxAllowedSize = 5 * 1024 * 1024;
+    private const int _maxAllowedSize = 5 * 1024 * 1024;
     private long _size;
     private string? _line;
     private int _lineCount = 0;
-
-    protected FileCommand(string name, string description) :
-        base(name, description) { }
-
-    protected bool FileExists(string path)
-    {
-        return File.Exists(path);
-    }
 
     protected bool OpenFile(string path)
     {

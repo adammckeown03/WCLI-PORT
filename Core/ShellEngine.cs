@@ -1,20 +1,12 @@
-﻿public class ShellEngine : IShellController
+﻿public class ShellEngine(CommandProcessor processor, BuiltInManager manager) : IShellController
 {
-    private readonly CommandProcessor _processor;
-    private readonly BuiltInManager _manager;
 
     private string? _inputLine;
     private bool _isRunning = true;
 
-    public ShellEngine(CommandProcessor processor, BuiltInManager manager)
+    public void Run()
     {
-        _manager = manager;
-        _processor = processor;
-    }
-
-    public void run()
-    {
-        _manager.RegisterCommand("quit", new Quit(this));
+        manager.RegisterCommand("quit", new Quit(this));
 
         while (_isRunning)
         {
@@ -24,7 +16,7 @@
 
             if (!string.IsNullOrWhiteSpace(_inputLine))
             {
-                _processor.ProcessInput(_inputLine);
+                processor.ProcessInput(_inputLine);
             }
         }
     }

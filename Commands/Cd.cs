@@ -14,22 +14,26 @@
             return;
         }
 
-        string path = args[1];
+        var path = args[1];
 
-        if (!string.IsNullOrEmpty(path))
+        switch (string.IsNullOrEmpty(path))
         {
-            if (path == ".")
+            case false:
             {
-                path = Path.GetDirectoryName(Directory.GetCurrentDirectory().ToString()) ?? Directory.GetCurrentDirectory().ToString();
-            }
+                if (path == ".")
+                {
+                    path = Path.GetDirectoryName(Directory.GetCurrentDirectory().ToString()) ?? Directory.GetCurrentDirectory().ToString();
+                }
 
-            if (path != null && Directory.Exists(path))
-            {
-                Directory.SetCurrentDirectory(path);
-            }
-            else
-            {
-                Console.Error.WriteLine($"cd: no such directory: {path}");
+                if (Directory.Exists(path))
+                {
+                    Directory.SetCurrentDirectory(path);
+                }
+                else
+                {
+                    Console.Error.WriteLine($"cd: no such directory: {path}");
+                }
+                break;
             }
         }
     }

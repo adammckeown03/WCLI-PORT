@@ -1,13 +1,6 @@
-﻿public class CommandProcessor
+﻿public class CommandProcessor(BuiltInManager manager)
 {
-    private readonly BuiltInManager _manager;
-
-    private List<string> _tokens = new List<string>();
-
-    public CommandProcessor(BuiltInManager manager)
-    {
-        _manager = manager;
-    }
+    private readonly List<string> _tokens = [];
 
     public void TokeniseInput(string input)
     {
@@ -18,7 +11,7 @@
             return;
         }
 
-        string[] parts = input.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        var parts = input.Split(' ', StringSplitOptions.RemoveEmptyEntries);
 
         foreach (var part in parts)
         {
@@ -30,15 +23,12 @@
     {
         TokeniseInput(input);
 
-        string cmdName = _tokens[0];
+        var cmdName = _tokens[0];
 
-        if (_manager.IsBuiltIn(cmdName))
+        if (manager.IsBuiltIn(cmdName))
         {
-            Command? cmd = _manager.GetCommand(cmdName);
-            if (cmd != null)
-            {
-                cmd.Execute(_tokens);
-            }
+            var cmd = manager.GetCommand(cmdName);
+            cmd?.Execute(_tokens);
         }
         else
         {

@@ -1,7 +1,7 @@
 ﻿public class More : FileCommand
 {
     public More() :
-        base("more", "displays 20 lines of output from textfile")
+        base("more", "displays 20 lines of output from text file")
     {
         Console.WriteLine("more command created");
     }
@@ -13,7 +13,7 @@
             Console.Error.WriteLine("Usage: more <filename>");
             return;
         }
-        string filePath = args[1];
+        var filePath = args[1];
         printPaged(filePath, _maxLines);
     }
 }
