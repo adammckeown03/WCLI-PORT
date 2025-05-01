@@ -10,5 +10,6 @@ public class Pause : Command
     {
         Console.WriteLine("Press any key to continue...");
         Console.ReadKey();
+        Logger.Log(Logger.LogLevel.Info, "PauseCommand Executed");
     }
 }

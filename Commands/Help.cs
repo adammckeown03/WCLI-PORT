@@ -20,5 +20,6 @@ public class Help : Command
 
             Console.WriteLine($"{cmd.Name,-21} {cmd.Description}");
         }
+        Logger.Log(Logger.LogLevel.Info, "HelpCommand Executed");
     }
 }

@@ -9,5 +9,6 @@
     public override void Execute(List<string> args)
     {
         Console.WriteLine($"Current user: {Environment.UserName}");
+        Logger.Log(Logger.LogLevel.Info, "WhoamiCommand Executed");
     }
 }

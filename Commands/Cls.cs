@@ -9,5 +9,6 @@
     public override void Execute(List<string> args)
     {
         Console.Clear();
+        Logger.Log(Logger.LogLevel.Info, "ClsCommand Executed");
     }
 }

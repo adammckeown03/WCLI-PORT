@@ -11,9 +11,12 @@
         if (args.Count < 2)
         {
             Console.Error.WriteLine("Usage: more <filename>");
+            Logger.Log(Logger.LogLevel.Error, "Not enough arguments passed to more");
             return;
         }
         var filePath = args[1];
         PrintPaged(filePath, _maxLines);
+
+        Logger.Log(Logger.LogLevel.Info, "MoreCommand Executed");
     }
 }

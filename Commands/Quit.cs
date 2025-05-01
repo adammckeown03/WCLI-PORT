@@ -12,8 +12,8 @@
 
     public override void Execute(List<string> args)
     {
-        Console.WriteLine("quit command executed");
-
         _controller.RequestShutdown();
+
+        Logger.Log(Logger.LogLevel.Info, "QuitCommand Executed");
     }
 }
