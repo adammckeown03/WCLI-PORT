@@ -6,16 +6,14 @@
     {
         _tokens.Clear();
 
-        if (string.IsNullOrWhiteSpace(input))
+        if (!string.IsNullOrWhiteSpace(input))
         {
-            return;
-        }
+            var parts = input.Split(' ', StringSplitOptions.RemoveEmptyEntries);
 
-        var parts = input.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-
-        foreach (var part in parts)
-        {
-            _tokens.Add(part);
+            foreach (var part in parts)
+            {
+                _tokens.Add(part);
+            }
         }
     }
 

@@ -8,18 +8,11 @@
 
     public override void Execute(List<string> args)
     {
-        if (args.Count < 2)
+        if (args.Count >= 2)
         {
-            Console.Error.WriteLine("Usage: cd <directory>");
-            Logger.Log(Logger.LogLevel.Error, "Not enough arguments passed to cd");
-            return;
-        }
+            var path = args[1];
 
-        var path = args[1];
-
-        switch (string.IsNullOrEmpty(path))
-        {
-            case false:
+            if (!string.IsNullOrEmpty(path))
             {
                 if (path == ".")
                 {
@@ -35,10 +28,13 @@
                     Console.Error.WriteLine($"cd: no such directory: {path}");
                     Logger.Log(Logger.LogLevel.Error, $"'{path}' path doesn't exist");
                 }
-                break;
             }
+            Logger.Log(Logger.LogLevel.Info, "CdCommand Executed");
         }
-
-        Logger.Log(Logger.LogLevel.Info, "CdCommand Executed");
+        else
+        {
+            Console.Error.WriteLine("Usage: cd <directory>");
+            Logger.Log(Logger.LogLevel.Error, "Not enough arguments passed to cd");
+        }
     }
 }
