@@ -2,6 +2,23 @@
 
 public static class ShellUtils
 {
+    public static void Welcome()
+    {
+        var username = Environment.UserName;
+        const string version = "1.0.0";
+
+        Console.WriteLine("+---------------------------------------+");
+        Console.WriteLine("|                                       |");
+        Console.WriteLine("|              MyShell                  |");
+        Console.WriteLine("|                                       |");
+        Console.WriteLine($"|           Name: {username,-22}|");
+        Console.WriteLine($"|           Version: {version,-19}|");
+        Console.WriteLine("|                                       |");
+        Console.WriteLine("+---------------------------------------+");
+        Console.WriteLine(GetTimestamp());
+        Console.WriteLine("type 'help' for usable commands\n");
+    }
+
     public static string GetTimestamp()
     {
         return DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");

@@ -6,9 +6,11 @@
 
     public void Run()
     {
-        Logger.Log(Logger.LogLevel.Info, "Shell Loop Running");
+        ShellUtils.Welcome();
 
         manager.RegisterCommand("quit", new Quit(this));
+
+        Logger.Log(Logger.LogLevel.Info, "Shell Loop Running");
 
         while (_isRunning)
         {
