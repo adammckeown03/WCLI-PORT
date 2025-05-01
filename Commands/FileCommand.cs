@@ -1,40 +1,39 @@
 ﻿public abstract class FileCommand(string name, string description) : Command(name, description)
 {
-    protected int _maxLines = 20;
+    protected const int _maxLines = 20;
     private StreamReader? _file;
     private const int _maxAllowedSize = 5 * 1024 * 1024;
     private long _size;
     private string? _line;
-    private int _lineCount = 0;
+    private int _lineCount;
 
     protected bool OpenFile(string path)
     {
-        if (!File.Exists(path))
+        if (File.Exists(path))
         {
-            Console.Error.WriteLine($"File doesn't exist: {path}");
+            _size = new FileInfo(path).Length;
+
+            if (_size <= _maxAllowedSize)
+            {
+                try
+                {
+                    _file = new StreamReader(path);
+                    Logger.Log(Logger.LogLevel.Info, "File Opened");
+                    return true;
+                }
+                catch (IOException ex)
+                {
+                    Console.Error.WriteLine($"Failed to open file: {path} Error: {ex.Message}");
+                    return false;
+                }
+            }
+            Console.Error.WriteLine($"File is too large to display (>5MB): {path}");
             return false;
         }
-
-        _size = new FileInfo(path).Length;
-
-        if (_size > _maxAllowedSize)
-        {
-            Console.Error.WriteLine($"File is too large to display (>5mb): {path}");
-            return false;
-        }
-
-        try
-        {
-            _file = new StreamReader(path);
-            Logger.Log(Logger.LogLevel.Info, "File Opened");
-            return true;
-        }
-        catch (IOException ex)
-        {
-            Console.Error.WriteLine($"Failed to open file: {path} Error: {ex.Message}");
-            return false;
-        }
+        Console.Error.WriteLine($"File doesn't exist: {path}");
+        return false;
     }
+
 
     protected void CloseFile()
     {
@@ -71,7 +70,6 @@
                 Console.WriteLine(_line);
 
                 _lineCount++;
-
 
                 if (_lineCount % _maxLines == 0)
                 {
