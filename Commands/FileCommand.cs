@@ -59,7 +59,7 @@
         CloseFile();
     }
 
-    protected void PrintPaged (string path, int _maxLines)
+    protected void PrintPaged (string path, int maxLines)
     {
         OpenFile(path);
 

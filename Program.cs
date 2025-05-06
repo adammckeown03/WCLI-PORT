@@ -47,6 +47,8 @@
         */
 
         var logger = new Logger();
+
+        var config = ShellConfigLoader.Load();
         var manager = new BuiltInManager();
         var processor = new CommandProcessor(manager);
         var shell = new ShellEngine(processor, manager);

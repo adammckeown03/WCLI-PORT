@@ -27,4 +27,11 @@
     <Folder Include="Libs\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Reference Include="YamlDotNet">
+	  <HintPath>Libs\YamlDotNet.dll</HintPath>
+	  <Private>true</Private>
+	</Reference>
+  </ItemGroup>
+
 </Project>
