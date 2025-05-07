@@ -5,7 +5,7 @@ public static class ShellUtils
     public static void Welcome()
     {
         var username = Environment.UserName;
-        const string version = "1.0.0";
+        var version = ShellConfig.Get().Version;
 
         Console.WriteLine("+---------------------------------------+");
         Console.WriteLine("|                                       |");

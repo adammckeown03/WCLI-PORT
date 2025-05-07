@@ -6,6 +6,7 @@
 
     public void Run()
     {
+        ShellConfig.Get().ApplyConsoleColours();
         ShellUtils.Welcome();
 
         manager.RegisterCommand("quit", new Quit(this));

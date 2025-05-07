@@ -55,7 +55,7 @@
         }
     }
 
-    public static void Header(string testCaseName)
+    public void Header(string testCaseName)
     {
         var header = $"\n-- {testCaseName} --";
 

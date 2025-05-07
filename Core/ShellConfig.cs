@@ -5,10 +5,17 @@ using YamlDotNet.Serialization.NamingConventions;
 public class ShellConfig
 {
     public string Version { get; set; } = "1.0.0";
-    public string Text_Colour { get; set; } = "A";
-    public string Background_Colour { get; set; } = "0";
+    public string Text_Colour { get; set; } = "Green";
+    public string Background_Colour { get; set; } = "Black";
     public Dictionary<string, string> Aliases { get; set; } = new();
     public Dictionary<string, List<string>> Chains { get; set; } = new();
+
+    private static ShellConfig? _instance;
+
+    public static ShellConfig Get()
+    {
+        return _instance ??= ShellConfigLoader.Load();
+    }
 
     public bool IsAlias(string alias)
     {
@@ -40,12 +47,25 @@ public class ShellConfig
     {
         return Chains.TryGetValue(name, out var chain) ? chain : [];
     }
+
+    public void ApplyConsoleColours()
+    {
+        Console.BackgroundColor = ParseColour(Background_Colour);
+        Console.ForegroundColor = ParseColour(Text_Colour);
+    }
+
+    private ConsoleColor ParseColour(string value)
+    {
+        return Enum.TryParse<ConsoleColor>(value, true, out var color)
+            ? color
+            : ConsoleColor.Gray;
+    }
 }
 
 public static class ShellConfigLoader
 {
-    private static readonly string ConfigPathYaml = Path.Combine(ShellUtils.GetExecutableDirectory(), "shell_config.yaml");
-    private static readonly string ConfigPathJson = Path.Combine(ShellUtils.GetExecutableDirectory(), "shell_config.json");
+    private static readonly string ConfigPathYaml = Path.Combine(ShellUtils.GetExecutableDirectory(), "WCLI-PORT.yaml");
+    private static readonly string ConfigPathJson = Path.Combine(ShellUtils.GetExecutableDirectory(), "WCLI-PORT.json");
 
     public static ShellConfig Load()
     {

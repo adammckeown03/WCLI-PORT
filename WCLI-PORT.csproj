@@ -24,6 +24,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Remove="Core\ShellConfigYAML.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Folder Include="Libs\" />
   </ItemGroup>
 
