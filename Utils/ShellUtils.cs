@@ -1,4 +1,5 @@
 ﻿using System.Reflection;
+using MyShell.Config;
 
 public static class ShellUtils
 {
@@ -28,5 +29,18 @@ public static class ShellUtils
     {
         return Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location)
                ?? Directory.GetCurrentDirectory();
+    }
+
+    public static void ApplyConsoleColours(ShellConfig config)
+    {
+        Console.BackgroundColor = ParseColour(config.BackgroundColour);
+        Console.ForegroundColor = ParseColour(config.TextColour);
+    }
+
+    private static ConsoleColor ParseColour(string value)
+    {
+        return Enum.TryParse<ConsoleColor>(value, true, out var color)
+            ? color
+            : ConsoleColor.Gray;
     }
 }

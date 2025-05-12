@@ -1,8 +1,10 @@
-﻿public class CommandProcessor(BuiltInManager manager)
+﻿using MyShell.Config;
+
+public class CommandProcessor(BuiltInManager manager)
 {
     private readonly List<string> _tokens = [];
 
-    public void TokeniseInput(string input)
+    private void TokeniseInput(string input)
     {
         _tokens.Clear();
 
@@ -46,7 +48,7 @@
         }
     }
 
-    public bool HandleChainedCommand(string name, ShellConfig config)
+    private bool HandleChainedCommand(string name, ShellConfig config)
     {
         if (!config.IsChainCommand(name))
         {

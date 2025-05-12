@@ -1,18 +1,23 @@
-﻿internal class Program
+﻿using MyShell.Config;
+
+internal static class Program
 {
     private static void Main(string[] args)
     {
         var logger = new Logger();
 
-        logger.Header("Starting Shell Execution");
+        Logger.Header("Starting Shell Execution");
 
-        var config = ShellConfigLoader.Load();
+        var config = ShellConfig.Get();
         var manager = new BuiltInManager();
         var processor = new CommandProcessor(manager);
         var shell = new ShellEngine(processor, manager);
 
+        ShellUtils.ApplyConsoleColours(config);
+        ShellUtils.Welcome();
+
         shell.Run();
 
-        logger.Header("Ending Shell Execution");
+        Logger.Header("Ending Shell Execution");
     }
 }

@@ -25,7 +25,7 @@
         }
     }
 
-    public static string LogLevelToString(LogLevel level)
+    private static string LogLevelToString(LogLevel level)
     {
         return level switch
         {
@@ -55,7 +55,7 @@
         }
     }
 
-    public void Header(string testCaseName)
+    public static void Header(string testCaseName)
     {
         var header = $"\n-- {testCaseName} --";
 

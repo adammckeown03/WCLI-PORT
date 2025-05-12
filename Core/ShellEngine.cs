@@ -1,4 +1,6 @@
-﻿public class ShellEngine(CommandProcessor processor, BuiltInManager manager) : IShellController
+﻿using MyShell.Config;
+
+public class ShellEngine(CommandProcessor processor, BuiltInManager manager) : IShellController
 {
 
     private string? _inputLine;
@@ -6,9 +8,6 @@
 
     public void Run()
     {
-        ShellConfig.Get().ApplyConsoleColours();
-        ShellUtils.Welcome();
-
         manager.RegisterCommand("quit", new Quit(this));
 
         Logger.Log(Logger.LogLevel.Info, "Shell Loop Running");

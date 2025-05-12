@@ -7,7 +7,7 @@
     private string? _line;
     private int _lineCount;
 
-    protected bool OpenFile(string path)
+    private void OpenFile(string path)
     {
         if (File.Exists(path))
         {
@@ -19,23 +19,22 @@
                 {
                     _file = new StreamReader(path);
                     Logger.Log(Logger.LogLevel.Info, "File Opened");
-                    return true;
+                    return;
                 }
                 catch (IOException ex)
                 {
                     Console.Error.WriteLine($"Failed to open file: {path} Error: {ex.Message}");
-                    return false;
+                    return;
                 }
             }
             Console.Error.WriteLine($"File is too large to display (>5MB): {path}");
-            return false;
+            return;
         }
         Console.Error.WriteLine($"File doesn't exist: {path}");
-        return false;
     }
 
 
-    protected void CloseFile()
+    private void CloseFile()
     {
         if (_file != null)
         {
