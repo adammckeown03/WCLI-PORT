@@ -1,4 +1,7 @@
-﻿public class Echo : Command
+﻿/// <summary>
+/// Writes Arguments To Standard Output
+/// </summary>
+public class Echo : Command
 {
     public Echo() :
         base("echo", "writes arguments to standard output")

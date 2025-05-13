@@ -1,3 +1,6 @@
+/// <summary>
+/// Pauses The Shell Environment
+/// </summary>
 public class Pause : Command
 {
     public Pause() :

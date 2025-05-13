@@ -3,6 +3,9 @@ using YamlDotNet.Serialization;
 
 namespace MyShell.Config
 {
+    /// <summary>
+    /// Loads & Saves Config Values For YAML & JSON, Creates Default Config File if File not Found
+    /// </summary>
     public static class ShellConfigLoader
     {
         private static readonly string ConfigPathYaml = Path.Combine(ShellUtils.GetExecutableDirectory(), "WCLI-PORT.yaml");

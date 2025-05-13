@@ -1,3 +1,6 @@
+/// <summary>
+/// Displays All Available Built-In Commands 
+/// </summary>
 public class Help : Command
 {
     private readonly BuiltInManager _manager;

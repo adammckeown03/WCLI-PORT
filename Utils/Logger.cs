@@ -1,4 +1,7 @@
-﻿public class Logger
+﻿/// <summary>
+/// Logging Functionality
+/// </summary>
+public class Logger
 {
     private static StreamWriter? _logFile;
     private static readonly string _logPath = Path.Combine(ShellUtils.GetExecutableDirectory(), "WCLI-PORT.log");

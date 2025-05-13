@@ -1,4 +1,7 @@
-﻿public class More : FileCommand
+﻿/// <summary>
+/// Displays 20 Lines Of Output From Text File
+/// </summary>
+public class More : FileCommand
 {
     public More() :
         base("more", "displays 20 lines of output from text file")

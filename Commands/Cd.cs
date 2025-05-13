@@ -1,4 +1,7 @@
-﻿public class Cd : Command
+﻿/// <summary>
+/// Changes Current Working Directory
+/// </summary>
+public class Cd : Command
 {
     public Cd() :
         base("cd", "changes current working directory")

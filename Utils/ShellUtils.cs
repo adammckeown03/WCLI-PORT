@@ -1,6 +1,9 @@
 ﻿using System.Reflection;
 using MyShell.Config;
 
+/// <summary>
+/// Stateless Static Helper Functions  
+/// </summary>
 public static class ShellUtils
 {
     public static void Welcome()

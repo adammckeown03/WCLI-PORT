@@ -1,4 +1,7 @@
-﻿public class BuiltInManager
+﻿/// <summary>
+/// Registry That Creates Instances Of Commands Classes That Live For Lifetime Of Shell
+/// </summary>
+public class BuiltInManager
 {
     private readonly Dictionary<string, Command> _registry = new();
 

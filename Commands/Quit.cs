@@ -1,4 +1,7 @@
-﻿public class Quit : Command
+﻿/// <summary>
+/// Exits The Shell Environment
+/// </summary>
+public class Quit : Command
 {
     private readonly IShellController _controller;
 

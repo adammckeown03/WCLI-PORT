@@ -1,8 +1,8 @@
-﻿using MyShell.Config;
-
+﻿/// <summary>
+/// Main Shell Engine Loop
+/// </summary>
 public class ShellEngine(CommandProcessor processor, BuiltInManager manager) : IShellController
 {
-
     private string? _inputLine;
     private bool _isRunning = true;
 

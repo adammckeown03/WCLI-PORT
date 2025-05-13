@@ -1,5 +1,8 @@
 ﻿using MyShell.Config;
 
+/// <summary>
+/// Main Entry Point Of Program
+/// </summary>
 internal static class Program
 {
     private static void Main(string[] args)

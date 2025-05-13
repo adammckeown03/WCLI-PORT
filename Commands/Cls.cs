@@ -1,4 +1,7 @@
-﻿public class Cls : Command
+﻿/// <summary>
+/// Clears Console Screen
+/// </summary>
+public class Cls : Command
 {
     public Cls() :
         base("cls", "clears console screen")

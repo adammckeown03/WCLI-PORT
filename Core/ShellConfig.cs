@@ -1,14 +1,17 @@
 ﻿namespace MyShell.Config
 {
+    /// <summary>
+    /// Config File Values And Helper Methods
+    /// </summary>
     public class ShellConfig
     {
-        public string Version { get; } = "1.0.0";
-        public string TextColour { get; } = "Green";
-        public string BackgroundColour { get; } = "Black";
+        public string Version => "1.0.0";
+        public string TextColour => "Green";
+        public string BackgroundColour => "Black";
         public Dictionary<string, string> Aliases { get; init; } = new();
         public Dictionary<string, List<string>> Chains { get; init; } = new();
 
-        private static ShellConfig? _instance;
+        private static ShellConfig ? _instance; //don't declare nullable things
 
         public static ShellConfig Get()
         {

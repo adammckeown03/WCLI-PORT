@@ -1,4 +1,7 @@
-﻿public abstract class FileCommand(string name, string description) : Command(name, description)
+﻿/// <summary>
+/// Abstract Intermediate Class For File Commands
+/// </summary>
+public abstract class FileCommand(string name, string description) : Command(name, description)
 {
     protected const int _maxLines = 20;
     private StreamReader? _file;

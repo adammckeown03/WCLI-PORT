@@ -1,4 +1,7 @@
-﻿public class Type : FileCommand
+﻿/// <summary>
+/// Displays Contents Of A Text File
+/// </summary>
+public class Type : FileCommand
 {
     public Type() :
         base("type", "displays contents of a text file")

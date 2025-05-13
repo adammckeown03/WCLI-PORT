@@ -1,4 +1,7 @@
-﻿public class Whoami : Command
+﻿/// <summary>
+/// Displays The Current User
+/// </summary>
+public class Whoami : Command
 {
     public Whoami() :
         base("whoami", "displays the current user")

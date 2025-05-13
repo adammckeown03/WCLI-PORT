@@ -1,5 +1,8 @@
 ﻿using MyShell.Config;
 
+/// <summary>
+/// Tokenises & Processes User Input
+/// </summary>
 public class CommandProcessor(BuiltInManager manager)
 {
     private readonly List<string> _tokens = [];
