@@ -1,4 +1,5 @@
-﻿using System.Text.Json;
+﻿// ShellConfigLoader.cs
+using System.Text.Json;
 using YamlDotNet.Serialization;
 
 namespace MyShell.Config
@@ -8,28 +9,34 @@ namespace MyShell.Config
     /// </summary>
     public static class ShellConfigLoader
     {
-        private static readonly string _configPathYaml = Path.Combine(ShellUtils.GetExecutableDirectory(), "WCLI-PORT.yaml");
-        private static readonly string _configPathJson = Path.Combine(ShellUtils.GetExecutableDirectory(), "WCLI-PORT.json");
+        private const string DefaultJsonConfig = "WCLI-PORT.json";
 
-        public static ShellConfig Load()
+        public static ShellConfig LoadDefault()
         {
-            if (File.Exists(_configPathYaml))
-            {
-                Logger.Log(Logger.LogLevel.Info, $"Config file found at {_configPathYaml}");
-                return LoadYaml(_configPathYaml);
-            }
+            return Load(DefaultJsonConfig);
+        }
 
-            if (File.Exists(_configPathJson))
+        public static ShellConfig Load(string path)
+        {
+            if (File.Exists(path))
             {
-                Logger.Log(Logger.LogLevel.Info, $"Config file found at {_configPathJson}");
-                return LoadJson(_configPathJson);
+                if (path.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
+                {
+                    return LoadJson(path);
+                }
+                if (path.EndsWith(".yaml", StringComparison.OrdinalIgnoreCase) || 
+                    path.EndsWith(".yml", StringComparison.OrdinalIgnoreCase))
+                {
+                    return LoadYaml(path);
+                }
             }
 
             var defaultConfig = CreateDefaultConfig();
-            SaveYaml(defaultConfig, _configPathYaml);
-            SaveJson(defaultConfig, _configPathJson);
+            SaveYaml(defaultConfig, defaultConfig.ConfigPathYaml);
+            SaveJson(defaultConfig, defaultConfig.ConfigPathJson);
 
-            Logger.Log(Logger.LogLevel.Info, $"Default config files created at {_configPathYaml} & {_configPathJson}");
+            Logger.Log(Logger.LogLevel.Info, $"Default config files created at {defaultConfig.ConfigPathYaml} & " +
+                                             $"{defaultConfig.ConfigPathJson}");
             return defaultConfig;
         }
 
@@ -37,11 +44,9 @@ namespace MyShell.Config
         {
             try
             {
-                var deserializer = new DeserializerBuilder()
-                    .Build();
-
-                using var reader = new StreamReader(path);
-                return deserializer.Deserialize<ShellConfig>(reader);
+                var yaml = File.ReadAllText(path);
+                var deserializer = new DeserializerBuilder().Build();
+                return deserializer.Deserialize<ShellConfig>(yaml);
             }
             catch (Exception ex)
             {
@@ -66,9 +71,7 @@ namespace MyShell.Config
 
         private static void SaveYaml(ShellConfig config, string path)
         {
-            var serializer = new SerializerBuilder()
-                .Build();
-
+            var serializer = new SerializerBuilder().Build();
             using var writer = new StreamWriter(path);
             serializer.Serialize(writer, config);
         }
@@ -103,8 +106,8 @@ namespace MyShell.Config
                 },
                 Chains = new SortedDictionary<string, List<string>>
                 {
-                    { "hello", ["cls", "echo Welcome to MyShell!", "help"] },
-                    { "bye", ["echo Thanks for using MyShell!", "quit"] }
+                    { "hello", new List<string> { "cls", "echo Welcome to MyShell!", "help" } },
+                    { "bye", new List<string> { "echo Thanks for using MyShell!", "quit" } }
                 }
             };
         }

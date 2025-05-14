@@ -1,10 +1,11 @@
-﻿/// <summary>
+﻿using MyShell.Config;
+
+/// <summary>
 /// Logging Functionality
 /// </summary>
 public class Logger
 {
     private static StreamWriter _logFile = null!;
-    private static readonly string _logPath = Path.Combine(ShellUtils.GetExecutableDirectory(), "WCLI-PORT.log");
 
     public enum LogLevel
     {
@@ -19,12 +20,13 @@ public class Logger
     {
         try
         {
-            _logFile = new StreamWriter(_logPath, append: false);
+            var logPath = ShellConfig.Get().LogPath;
+            _logFile = new StreamWriter(logPath, append: false);
             Log(LogLevel.Info, "Log file opened successfully");
         }
         catch (IOException ex)
         {
-            Console.WriteLine($"Cannot open log file at: {_logPath}\n{ex.Message}");
+            Console.WriteLine($"Cannot open log file.\n{ex.Message}");
         }
     }
 
