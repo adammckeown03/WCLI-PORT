@@ -41,7 +41,8 @@ public class CommandProcessor
         else
         {
             Console.Error.WriteLine(
-                $"'{cmdName}' is not recognised as an internal command, operable program or batch file.\nType 'help' for usable commands.");
+                $"'{cmdName}' is not recognised as an internal command, operable program or batch file.\n" +
+                $"Type 'help' for usable commands.");
             Logger.Log(Logger.LogLevel.Error, $"{cmdName} Unknown Command Detected");
         }
     }

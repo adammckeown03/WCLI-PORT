@@ -3,7 +3,7 @@
 /// </summary>
 public class BuiltInManager
 {
-    private readonly Dictionary<string, Command> _registry = new Dictionary<string, Command>();
+    private readonly SortedDictionary<string, Command> _registry = new SortedDictionary<string, Command>();
 
     public BuiltInManager()
     {
@@ -28,7 +28,7 @@ public class BuiltInManager
         return command;
     }
 
-    public Dictionary<string, Command> GetAllCommands()
+    public SortedDictionary<string, Command> GetAllCommands()
     {
         return _registry;
     }

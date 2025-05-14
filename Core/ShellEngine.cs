@@ -5,6 +5,7 @@ public class ShellEngine : IShellController
 {
     private readonly CommandProcessor _processor;
     private readonly BuiltInManager _manager;
+
     private bool _isRunning = true;
 
     public ShellEngine(CommandProcessor processor, BuiltInManager manager)

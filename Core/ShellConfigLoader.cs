@@ -15,11 +15,13 @@ namespace MyShell.Config
         {
             if (File.Exists(_configPathYaml))
             {
+                Logger.Log(Logger.LogLevel.Info, $"Config file found at {_configPathYaml}");
                 return LoadYaml(_configPathYaml);
             }
 
             if (File.Exists(_configPathJson))
             {
+                Logger.Log(Logger.LogLevel.Info, $"Config file found at {_configPathJson}");
                 return LoadJson(_configPathJson);
             }
 
@@ -27,7 +29,7 @@ namespace MyShell.Config
             SaveYaml(defaultConfig, _configPathYaml);
             SaveJson(defaultConfig, _configPathJson);
 
-            Logger.Log(Logger.LogLevel.Info, $"Default config files created at {_configPathYaml} and {_configPathJson}");
+            Logger.Log(Logger.LogLevel.Info, $"Default config files created at {_configPathYaml} & {_configPathJson}");
             return defaultConfig;
         }
 
@@ -88,7 +90,7 @@ namespace MyShell.Config
         {
             return new ShellConfig
             {
-                Aliases = new Dictionary<string, string>
+                Aliases = new SortedDictionary<string, string>
                 {
                     { "clear", "cls" },
                     { "q", "quit" },
@@ -99,7 +101,7 @@ namespace MyShell.Config
                     { "t", "type" },
                     { "who", "whoami" }
                 },
-                Chains = new Dictionary<string, List<string>>
+                Chains = new SortedDictionary<string, List<string>>
                 {
                     { "hello", ["cls", "echo Welcome to MyShell!", "help"] },
                     { "bye", ["echo Thanks for using MyShell!", "quit"] }

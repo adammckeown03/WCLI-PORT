@@ -8,8 +8,10 @@
         public string Version { get; init;  } = "1.0.0";
         public string TextColour { get; init;  } = "Green";
         public string BackgroundColour { get; init; } = "Black";
-        public Dictionary<string, string> Aliases { get; init; } = new Dictionary<string, string>();
-        public Dictionary<string, List<string>> Chains { get; init; } = new Dictionary<string, List<string>>();
+        public SortedDictionary<string, string> Aliases { get; init; } = new SortedDictionary<string, string>();
+        public SortedDictionary<string, List<string>> Chains { get; init; } 
+            = new SortedDictionary<string, List<string>>();
+
         private static readonly Lazy<ShellConfig> _instance = new(ShellConfigLoader.Load);
 
         public static ShellConfig Get()
