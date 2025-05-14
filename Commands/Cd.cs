@@ -14,7 +14,6 @@ public class Cd : Command
         if (args.Count >= 2)
         {
             var path = args[1];
-
             if (!string.IsNullOrEmpty(path))
             {
                 if (path == ".")

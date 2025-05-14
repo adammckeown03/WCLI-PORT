@@ -8,27 +8,26 @@ namespace MyShell.Config
     /// </summary>
     public static class ShellConfigLoader
     {
-        private static readonly string ConfigPathYaml = Path.Combine(ShellUtils.GetExecutableDirectory(), "WCLI-PORT.yaml");
-        private static readonly string ConfigPathJson = Path.Combine(ShellUtils.GetExecutableDirectory(), "WCLI-PORT.json");
+        private static readonly string _configPathYaml = Path.Combine(ShellUtils.GetExecutableDirectory(), "WCLI-PORT.yaml");
+        private static readonly string _configPathJson = Path.Combine(ShellUtils.GetExecutableDirectory(), "WCLI-PORT.json");
 
         public static ShellConfig Load()
         {
-            if (File.Exists(ConfigPathYaml))
+            if (File.Exists(_configPathYaml))
             {
-                return LoadYaml(ConfigPathYaml);
+                return LoadYaml(_configPathYaml);
             }
 
-            if (File.Exists(ConfigPathJson))
+            if (File.Exists(_configPathJson))
             {
-                return LoadJson(ConfigPathJson);
+                return LoadJson(_configPathJson);
             }
 
             var defaultConfig = CreateDefaultConfig();
-            SaveYaml(defaultConfig, ConfigPathYaml);
-            SaveJson(defaultConfig, ConfigPathJson);
+            SaveYaml(defaultConfig, _configPathYaml);
+            SaveJson(defaultConfig, _configPathJson);
 
-            Logger.Log(Logger.LogLevel.Info, $"Default config files created at {ConfigPathYaml} and {ConfigPathJson}");
-
+            Logger.Log(Logger.LogLevel.Info, $"Default config files created at {_configPathYaml} and {_configPathJson}");
             return defaultConfig;
         }
 

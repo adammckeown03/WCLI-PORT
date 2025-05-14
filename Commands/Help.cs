@@ -9,7 +9,6 @@ public class Help : Command
         base("help", "displays all available built-in commands")
     {
         _manager = manager;
-
         Logger.Log(Logger.LogLevel.Info, "EchoCommand Created");
     }
 
@@ -20,7 +19,6 @@ public class Help : Command
         foreach (var kvp in _manager.GetAllCommands())
         {
             var cmd = kvp.Value;
-
             Console.WriteLine($"{cmd.Name,-21} {cmd.Description}");
         }
         Logger.Log(Logger.LogLevel.Info, "HelpCommand Executed");

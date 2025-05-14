@@ -9,14 +9,12 @@ public class Quit : Command
         base("quit", "exits the shell environment")
     {
         _controller = controller;
-
         Logger.Log(Logger.LogLevel.Info, "QuitCommand Created");
     }
 
     public override void Execute(List<string> args)
     {
         _controller.RequestShutdown();
-
         Logger.Log(Logger.LogLevel.Info, "QuitCommand Executed");
     }
 }

@@ -3,7 +3,7 @@
 /// </summary>
 public class Logger
 {
-    private static StreamWriter? _logFile;
+    private static StreamWriter _logFile = null!;
     private static readonly string _logPath = Path.Combine(ShellUtils.GetExecutableDirectory(), "WCLI-PORT.log");
 
     public enum LogLevel
@@ -61,7 +61,6 @@ public class Logger
     public static void Header(string testCaseName)
     {
         var header = $"\n-- {testCaseName} --";
-
         _logFile?.WriteLine(header);
         _logFile?.Flush();
     }

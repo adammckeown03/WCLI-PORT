@@ -1,7 +1,7 @@
 ﻿public abstract class Command
 {
-    public string Name { get; protected set; }
-    public string Description { get; protected set;}
+    public string Name { get; }
+    public string Description { get; }
 
     protected Command(string name, string description)
     {

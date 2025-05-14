@@ -2,7 +2,7 @@
 using MyShell.Config;
 
 /// <summary>
-/// Stateless Static Helper Functions  
+/// Stateless Class With Static Helper Functions  
 /// </summary>
 public static class ShellUtils
 {
@@ -42,8 +42,13 @@ public static class ShellUtils
 
     private static ConsoleColor ParseColour(string value)
     {
-        return Enum.TryParse<ConsoleColor>(value, true, out var color)
-            ? color
-            : ConsoleColor.Gray;
+        try
+        {
+            return (ConsoleColor) Enum.Parse(typeof(ConsoleColor), value, ignoreCase: true);
+        }
+        catch
+        {
+            return ConsoleColor.Gray;
+        }
     }
 }

@@ -3,7 +3,7 @@
 /// </summary>
 public class BuiltInManager
 {
-    private readonly Dictionary<string, Command> _registry = new();
+    private readonly Dictionary<string, Command> _registry = new Dictionary<string, Command>();
 
     public BuiltInManager()
     {

@@ -14,8 +14,7 @@ public class More : FileCommand
         if (args.Count >= 2)
         {
             var filePath = args[1];
-            PrintPaged(filePath, _maxLines);
-
+            PrintPaged(filePath, MaxLines);
             Logger.Log(Logger.LogLevel.Info, "MoreCommand Executed");
         }
         else

@@ -15,7 +15,6 @@ public class Type : FileCommand
         {
             var filePath = args[1];
             PrintFile(filePath);
-
             Logger.Log(Logger.LogLevel.Info, "TypeCommand Executed");
         }
         else

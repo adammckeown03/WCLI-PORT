@@ -3,9 +3,9 @@
 /// <summary>
 /// Main Entry Point Of Program
 /// </summary>
-internal static class Program
+public class Program
 {
-    private static void Main(string[] args)
+    public static void Main(string[] args)
     {
         var logger = new Logger();
 

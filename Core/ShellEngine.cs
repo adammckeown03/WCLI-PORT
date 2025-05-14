@@ -1,26 +1,31 @@
 ﻿/// <summary>
 /// Main Shell Engine Loop
 /// </summary>
-public class ShellEngine(CommandProcessor processor, BuiltInManager manager) : IShellController
+public class ShellEngine : IShellController
 {
-    private string? _inputLine;
+    private readonly CommandProcessor _processor;
+    private readonly BuiltInManager _manager;
     private bool _isRunning = true;
+
+    public ShellEngine(CommandProcessor processor, BuiltInManager manager)
+    {
+        _processor = processor;
+        _manager = manager;
+    }
 
     public void Run()
     {
-        manager.RegisterCommand("quit", new Quit(this));
+        _manager.RegisterCommand("quit", new Quit(this));
 
         Logger.Log(Logger.LogLevel.Info, "Shell Loop Running");
-
         while (_isRunning)
         {
             Console.Write($"{Environment.CurrentDirectory}> ");
 
-            _inputLine = Console.ReadLine();
-
-            if (!string.IsNullOrWhiteSpace(_inputLine))
+            var inputLine = Console.ReadLine();
+            if (!string.IsNullOrWhiteSpace(inputLine))
             {
-                processor.ProcessInput(_inputLine);
+                _processor.ProcessInput(inputLine);
             }
         }
         Logger.Log(Logger.LogLevel.Info, "Shell Loop Exited");

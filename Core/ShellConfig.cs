@@ -5,17 +5,16 @@
     /// </summary>
     public class ShellConfig
     {
-        public string Version => "1.0.0";
-        public string TextColour => "Green";
-        public string BackgroundColour => "Black";
-        public Dictionary<string, string> Aliases { get; init; } = new();
-        public Dictionary<string, List<string>> Chains { get; init; } = new();
-
-        private static ShellConfig ? _instance; //don't declare nullable things
+        public string Version { get; init;  } = "1.0.0";
+        public string TextColour { get; init;  } = "Green";
+        public string BackgroundColour { get; init; } = "Black";
+        public Dictionary<string, string> Aliases { get; init; } = new Dictionary<string, string>();
+        public Dictionary<string, List<string>> Chains { get; init; } = new Dictionary<string, List<string>>();
+        private static readonly Lazy<ShellConfig> _instance = new(ShellConfigLoader.Load);
 
         public static ShellConfig Get()
         {
-            return _instance ??= ShellConfigLoader.Load();
+            return _instance.Value;
         }
 
         public bool IsAlias(string alias)
@@ -30,12 +29,11 @@
                 Logger.Log(Logger.LogLevel.Warning, "Alias map is empty");
             }
 
-            if (Aliases.TryGetValue(alias, out var mapped))
+            if (Aliases.ContainsKey(alias))
             {
-                Logger.Log(Logger.LogLevel.Debug, $"Alias used: '{alias}' -> '{mapped}'");
-                return mapped;
+                Logger.Log(Logger.LogLevel.Debug, $"Alias used: '{alias}' -> '{Aliases[alias]}'");
+                return Aliases[alias];
             }
-
             return alias;
         }
 
@@ -46,7 +44,11 @@
 
         public List<string> GetCommandChain(string name)
         {
-            return Chains.TryGetValue(name, out var chain) ? chain : [];
+            if (Chains.ContainsKey(name))
+            {
+                return Chains[name];
+            }
+            return new List<string>();
         }
     }
 }

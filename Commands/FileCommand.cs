@@ -3,11 +3,11 @@
 /// </summary>
 public abstract class FileCommand(string name, string description) : Command(name, description)
 {
-    protected const int _maxLines = 20;
-    private StreamReader? _file;
-    private const int _maxAllowedSize = 5 * 1024 * 1024;
+    protected const int MaxLines = 20;
+    private const int MaxAllowedSize = 5 * 1024 * 1024;
+
+    private StreamReader _file = null!;
     private long _size;
-    private string? _line;
     private int _lineCount;
 
     private void OpenFile(string path)
@@ -15,8 +15,7 @@ public abstract class FileCommand(string name, string description) : Command(nam
         if (File.Exists(path))
         {
             _size = new FileInfo(path).Length;
-
-            if (_size <= _maxAllowedSize)
+            if (_size <= MaxAllowedSize)
             {
                 try
                 {
@@ -39,24 +38,18 @@ public abstract class FileCommand(string name, string description) : Command(nam
 
     private void CloseFile()
     {
-        if (_file != null)
-        {
-            _file.Close();
-
-            Logger.Log(Logger.LogLevel.Info, "File Closed");
-        }
+        _file.Close();
+        Logger.Log(Logger.LogLevel.Info, "File Closed");
     }
 
     protected void PrintFile(string path)
     {
         OpenFile(path);
 
-        if (_file != null)
+        string? line;
+        while ((line = _file.ReadLine()) != null)
         {
-            while ((_line = _file.ReadLine()) != null)
-            {
-                Console.WriteLine(_line);
-            }
+            Console.WriteLine(line);
         }
         CloseFile();
     }
@@ -65,26 +58,22 @@ public abstract class FileCommand(string name, string description) : Command(nam
     {
         OpenFile(path);
 
-        if (_file != null)
+        string? line;
+        while ((line = _file.ReadLine()) != null)
         {
-            while ((_line = _file.ReadLine()) != null)
+            Console.WriteLine(line);
+            _lineCount++;
+
+            if (_lineCount % MaxLines == 0)
             {
-                Console.WriteLine(_line);
-
-                _lineCount++;
-
-                if (_lineCount % _maxLines == 0)
-                {
-                    Console.WriteLine("-- More -- (press Enter to continue)");
-                    Console.Out.Flush();
-                    Console.ReadKey();
-                }
+                Console.WriteLine("-- More -- (press Enter to continue)");
+                Console.Out.Flush();
+                Console.ReadKey();
             }
-
-            if (_lineCount == 0)
-            {
-                Console.Error.WriteLine($"File is empty or unreadable: {path}");
-            }
+        }
+        if (_lineCount == 0)
+        {
+            Console.Error.WriteLine($"File is empty or unreadable: {path}");
         }
         CloseFile();
     }
