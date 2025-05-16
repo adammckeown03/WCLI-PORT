@@ -3,6 +3,9 @@ using YamlDotNet.Serialization;
 
 namespace MyShell.Config
 {
+    /// <summary>
+    /// Loads & saves config values for yaml & json. Creates default config file if file is not found.
+    /// </summary>
     public static class ShellConfigLoader
     {
         private const string DefaultJsonConfig = "WCLI-PORT.json";
