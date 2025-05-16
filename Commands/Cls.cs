@@ -1,15 +1,14 @@
 ﻿/// <summary>
-/// Clears Console Screen
+/// Clears console screen
 /// </summary>
 public class Cls : Command
 {
-    public Cls() :
-        base("cls", "clears console screen")
+    public Cls() : base("cls", "clears console screen")
     {
         Logger.Log(Logger.LogLevel.Info, "ClsCommand Created");
     }
 
-    public override void Execute(List<string> args)
+    public override void Execute(IEnumerable<string> args)
     {
         Console.Clear();
         Logger.Log(Logger.LogLevel.Info, "ClsCommand Executed");

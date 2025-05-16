@@ -1,8 +1,10 @@
 ﻿/// <summary>
-/// Registry That Creates Instances Of Commands Classes That Live For Lifetime Of Shell
+/// Registry that creates instances of commands classes that live for lifetime of shell
 /// </summary>
 public class BuiltInManager
 {
+    public readonly record struct CommandSummary(string Name, string Description);
+
     private readonly SortedDictionary<string, Command> _registry = new SortedDictionary<string, Command>();
 
     public BuiltInManager()
@@ -28,9 +30,9 @@ public class BuiltInManager
         return command;
     }
 
-    public SortedDictionary<string, Command> GetAllCommands()
+    public IEnumerable<CommandSummary> GetCommandSummaries()
     {
-        return _registry;
+        return _registry.Values.Select(cmd => new CommandSummary(cmd.Name, cmd.Description));
     }
 
     public void RegisterCommand(string name, Command command)

@@ -1,5 +1,5 @@
 ﻿/// <summary>
-/// Main Shell Engine Loop
+/// Main shell engine loop
 /// </summary>
 public class ShellEngine : IShellController
 {

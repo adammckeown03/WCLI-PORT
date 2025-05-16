@@ -1,25 +1,24 @@
 ﻿/// <summary>
-/// Writes Arguments To Standard Output
+/// Writes arguments to standard output
 /// </summary>
 public class Echo : Command
 {
-    public Echo() :
-        base("echo", "writes arguments to standard output")
+    public Echo() : base("echo", "writes arguments to standard output")
     {
         Logger.Log(Logger.LogLevel.Info, "EchoCommand Created");
     }
 
-    public override void Execute(List<string> args)
+    public override void Execute(IEnumerable<string> args)
     {
-        if (args.Count >= 2)
+        var list = args.ToList();
+        if (list.Count >= 2)
         {
-            Console.WriteLine(string.Join(" ", args.Skip(1)));
+            Console.WriteLine(string.Join(" ", list.Skip(1)));
             Logger.Log(Logger.LogLevel.Info, "EchoCommand Executed");
         }
         else
         {
-            Console.Error.WriteLine("Usage: echo <string>");
-            Logger.Log(Logger.LogLevel.Error, "Not enough arguments passed to echo");
+            Logger.LogError("Not enough arguments - Usage: echo <string>");
         }
     }
 }

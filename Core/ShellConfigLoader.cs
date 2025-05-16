@@ -1,12 +1,8 @@
-﻿// ShellConfigLoader.cs
-using System.Text.Json;
+﻿using System.Text.Json;
 using YamlDotNet.Serialization;
 
 namespace MyShell.Config
 {
-    /// <summary>
-    /// Loads & Saves Config Values For YAML & JSON, Creates Default Config File if File not Found
-    /// </summary>
     public static class ShellConfigLoader
     {
         private const string DefaultJsonConfig = "WCLI-PORT.json";
@@ -16,57 +12,63 @@ namespace MyShell.Config
             return Load(DefaultJsonConfig);
         }
 
-        public static ShellConfig Load(string path)
+        private static ShellConfig Load(string path)
         {
-            if (File.Exists(path))
+            ShellConfig config;
+
+            var configExists = File.Exists(path);
+            var isJson = path.EndsWith(".json", StringComparison.OrdinalIgnoreCase);
+            var isYaml = path.EndsWith(".yaml", StringComparison.OrdinalIgnoreCase) ||
+                          path.EndsWith(".yml", StringComparison.OrdinalIgnoreCase);
+
+            switch (configExists)
             {
-                if (path.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
-                {
-                    return LoadJson(path);
-                }
-                if (path.EndsWith(".yaml", StringComparison.OrdinalIgnoreCase) || 
-                    path.EndsWith(".yml", StringComparison.OrdinalIgnoreCase))
-                {
-                    return LoadYaml(path);
-                }
+            case true when isJson: config = LoadJson(path); break;
+            case true when isYaml: config = LoadYaml(path); break;
+            default:
+                config = CreateDefaultConfig();
+
+                SaveYaml(config, config.ConfigPathYaml);
+                SaveJson(config, config.ConfigPathJson);
+                break;
             }
 
-            var defaultConfig = CreateDefaultConfig();
-            SaveYaml(defaultConfig, defaultConfig.ConfigPathYaml);
-            SaveJson(defaultConfig, defaultConfig.ConfigPathJson);
-
-            Logger.Log(Logger.LogLevel.Info, $"Default config files created at {defaultConfig.ConfigPathYaml} & " +
-                                             $"{defaultConfig.ConfigPathJson}");
-            return defaultConfig;
+            return config;
         }
 
         private static ShellConfig LoadYaml(string path)
         {
+            ShellConfig config;
             try
             {
                 var yaml = File.ReadAllText(path);
                 var deserializer = new DeserializerBuilder().Build();
-                return deserializer.Deserialize<ShellConfig>(yaml);
+                config = deserializer.Deserialize<ShellConfig>(yaml);
             }
             catch (Exception ex)
             {
-                Console.Error.WriteLine($"Failed to load YAML config: {ex.Message}");
-                return new ShellConfig();
+                Logger.LogError($"Failed to load YAML config: {ex.Message}");
+                config = CreateDefaultConfig();
             }
+
+            return config;
         }
 
         private static ShellConfig LoadJson(string path)
         {
+            ShellConfig config;
             try
             {
                 var json = File.ReadAllText(path);
-                return JsonSerializer.Deserialize<ShellConfig>(json) ?? new ShellConfig();
+                config = JsonSerializer.Deserialize<ShellConfig>(json) ?? CreateDefaultConfig();
             }
             catch (Exception ex)
             {
-                Console.Error.WriteLine($"Failed to load JSON config: {ex.Message}");
-                return new ShellConfig();
+                Logger.LogError($"Failed to load JSON config: {ex.Message}");
+                config = CreateDefaultConfig();
             }
+
+            return config;
         }
 
         private static void SaveYaml(ShellConfig config, string path)
@@ -85,7 +87,7 @@ namespace MyShell.Config
             }
             catch (Exception ex)
             {
-                Console.Error.WriteLine($"Failed to save JSON config: {ex.Message}");
+                Logger.LogError($"Failed to save JSON config: {ex.Message}");
             }
         }
 
@@ -104,10 +106,11 @@ namespace MyShell.Config
                     { "t", "type" },
                     { "who", "whoami" }
                 },
-                Chains = new SortedDictionary<string, List<string>>
+
+                Chains = new SortedDictionary<string, IEnumerable<string>>
                 {
-                    { "hello", new List<string> { "cls", "echo Welcome to MyShell!", "help" } },
-                    { "bye", new List<string> { "echo Thanks for using MyShell!", "quit" } }
+                    { "hello", ["cls", "echo Welcome to MyShell!", "help"] },
+                    { "bye", ["echo Thanks for using MyShell!", "quit"] }
                 }
             };
         }

@@ -1,26 +1,25 @@
 ﻿/// <summary>
-/// Displays Contents Of A Text File
+/// Displays contents of a text file
 /// </summary>
 public class Type : FileCommand
 {
-    public Type() :
-        base("type", "displays contents of a text file")
+    public Type() : base("type", "displays contents of a text file")
     {
         Logger.Log(Logger.LogLevel.Info, "TypeCommand Created");
     }
 
-    public override void Execute(List<string> args)
+    public override void Execute(IEnumerable<string> args)
     {
-        if (args.Count >= 2)
+        var list = args.ToList();
+        if (list.Count >= 2)
         {
-            var filePath = args[1];
+            var filePath = list[1];
             PrintFile(filePath);
             Logger.Log(Logger.LogLevel.Info, "TypeCommand Executed");
         }
         else
         {
-            Console.Error.WriteLine("Usage: type <filename>");
-            Logger.Log(Logger.LogLevel.Error, "Not enough arguments passed to type");
+            Logger.LogError("Not enough arguments - Usage: type <filename>");
         }
     }
 }

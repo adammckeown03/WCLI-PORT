@@ -1,5 +1,5 @@
 ﻿/// <summary>
-/// Interface To Handle Shell Shut-Down
+/// Interface to handle shell shut-down
 /// </summary>
 public abstract class IShellController
 {

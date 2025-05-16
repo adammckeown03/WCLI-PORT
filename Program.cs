@@ -1,7 +1,7 @@
 ﻿using MyShell.Config;
 
 /// <summary>
-/// Main Entry Point Of Program
+/// Main entry point of program
 /// </summary>
 public class Program
 {
@@ -9,7 +9,7 @@ public class Program
     {
         var logger = new Logger();
 
-        Logger.Header("Starting Shell Execution");
+        Logger.Header("Starting Shell Execution\n");
 
         var config = ShellConfig.Get();
         var manager = new BuiltInManager();

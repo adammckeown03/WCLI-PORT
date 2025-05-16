@@ -1,8 +1,7 @@
-﻿using System.Reflection;
-using MyShell.Config;
+﻿using MyShell.Config;
 
 /// <summary>
-/// Stateless Class With Static Helper Functions  
+/// Stateless class with static helper functions
 /// </summary>
 public static class ShellUtils
 {
@@ -26,12 +25,6 @@ public static class ShellUtils
     public static string GetTimestamp()
     {
         return DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
-    }
-
-    public static string GetExecutableDirectory()
-    {
-        return Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location)
-               ?? Directory.GetCurrentDirectory();
     }
 
     public static void ApplyConsoleColours(ShellConfig config)

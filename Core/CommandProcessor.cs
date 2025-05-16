@@ -1,12 +1,11 @@
 ﻿using MyShell.Config;
 
 /// <summary>
-/// Tokenises & Processes User Input
+/// Tokenises & processes user input
 /// </summary>
 public class CommandProcessor
 {
     private readonly BuiltInManager _manager;
-    private readonly List<string> _tokens = new List<string>();
 
     public CommandProcessor(BuiltInManager manager)
     {
@@ -15,61 +14,72 @@ public class CommandProcessor
 
     public void ProcessInput(string input)
     {
-        TokeniseInput(input);
         var config = ShellConfig.Get();
+        var args = TokeniseInput(input).ToList();
 
-        if (_tokens.Count == 0)
-        {
-            return;
-        }
+        var commandHandled = false;
+        var cmdName = args.Count > 0 ? config.GetAlias(args[0]) : string.Empty;
 
-        var cmdName = _tokens[0];
-        if (HandleChainedCommand(cmdName, config))
+        if (args.Count > 0)
         {
-            return;
-        }
-        if (config.IsAlias(cmdName))
-        {
-            cmdName = config.GetAlias(_tokens[0]);
-        }
-
-        if (_manager.IsBuiltIn(cmdName))
-        {
-            var cmd = _manager.GetCommand(cmdName);
-            cmd?.Execute(_tokens);
+            if (HandleChainedCommand(cmdName, config))
+            {
+                commandHandled = true;
+            }
+            else if (_manager.IsBuiltIn(cmdName))
+            {
+                var cmd = _manager.GetCommand(cmdName);
+                if (cmd != null)
+                {
+                    cmd.Execute(args);
+                }
+                commandHandled = true;
+            }
+            else
+            {
+                Logger.LogError($"'{cmdName}' is not recognised as an internal command, " +
+                                        $"operable program or batch file.\nType 'help' for usable commands.");
+            }
         }
         else
         {
-            Console.Error.WriteLine(
-                $"'{cmdName}' is not recognised as an internal command, operable program or batch file.\n" +
-                $"Type 'help' for usable commands.");
-            Logger.Log(Logger.LogLevel.Error, $"{cmdName} Unknown Command Detected");
+            Logger.Log(Logger.LogLevel.Debug, "No input provided.");
+        }
+
+        if (!commandHandled && args.Count > 0)
+        {
+            Logger.Log(Logger.LogLevel.Debug, "Command was not handled.");
         }
     }
 
-    private void TokeniseInput(string input)
+    private IEnumerable<string> TokeniseInput(string input)
     {
-        _tokens.Clear();
+        IEnumerable<string> tokens = Enumerable.Empty<string>();
 
         if (!string.IsNullOrWhiteSpace(input))
         {
-            var parts = input.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-            _tokens.AddRange(parts);
+            tokens = input.Split(' ', StringSplitOptions.RemoveEmptyEntries);
         }
+
+        return tokens;
     }
+
 
     private bool HandleChainedCommand(string name, ShellConfig config)
     {
-        if (config.IsChainCommand(name))
+        var commandHandled = false;
+        var chain = config.GetCommandChain(name).ToList();
+
+        if (chain.Count != 0)
         {
-            var chain = config.GetCommandChain(name);
             foreach (var cmd in chain)
             {
                 Logger.Log(Logger.LogLevel.Debug, $"Executing Chained Command: {cmd}");
                 ProcessInput(cmd);
             }
-            return true;
+            commandHandled = true;
         }
-        return false;
+
+        return commandHandled;
     }
 }

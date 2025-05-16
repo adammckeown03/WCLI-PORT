@@ -1,4 +1,7 @@
-﻿public abstract class Command
+﻿/// <summary>
+/// Abstract base class for commands
+/// </summary>
+public abstract class Command
 {
     public string Name { get; }
     public string Description { get; }
@@ -9,5 +12,5 @@
         Description = description;
     }
 
-    public abstract void Execute(List<string> args);
+    public abstract void Execute(IEnumerable<string> args);
 }
