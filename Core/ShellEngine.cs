@@ -32,7 +32,7 @@ public class ShellEngine : IShellController
         Logger.Log(Logger.LogLevel.Info, "Shell Loop Exited");
     }
 
-    public override void RequestShutdown()
+    public void RequestShutdown()
     {
         _isRunning = false;
     }

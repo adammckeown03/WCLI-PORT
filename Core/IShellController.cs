@@ -1,7 +1,7 @@
 ﻿/// <summary>
 /// Interface to handle shell shut-down
 /// </summary>
-public abstract class IShellController
+public interface IShellController
 {
-    public abstract void RequestShutdown();
+    public void RequestShutdown();
 }
