@@ -24,10 +24,10 @@ public class BuiltInManager
         return _registry.ContainsKey(name);
     }
 
-    public Command? GetCommand(string name)
+    public Command GetCommand(string name)
     {
         _registry.TryGetValue(name, out var command);
-        return command;
+        return command ?? throw new InvalidOperationException();
     }
 
     public IEnumerable<CommandSummary> GetCommandSummaries()
