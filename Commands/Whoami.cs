@@ -3,7 +3,7 @@
 /// </summary>
 public class Whoami : Command
 {
-    public Whoami() : base("whoami", "displays the current user")
+    public Whoami() : base("whoami (alias : who)", "displays the current user")
     {
         Logger.Log(Logger.LogLevel.Info, "WhoamiCommand Created");
     }

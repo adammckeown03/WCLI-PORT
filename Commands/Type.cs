@@ -3,7 +3,7 @@
 /// </summary>
 public class Type : FileCommand
 {
-    public Type() : base("type", "displays contents of a text file")
+    public Type() : base("type (alias : t)", "displays contents of a text file")
     {
         Logger.Log(Logger.LogLevel.Info, "TypeCommand Created");
     }

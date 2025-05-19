@@ -3,7 +3,7 @@
 /// </summary>
 public class Echo : Command
 {
-    public Echo() : base("echo", "writes arguments to standard output")
+    public Echo() : base("echo (alias : e)", "writes arguments to standard output")
     {
         Logger.Log(Logger.LogLevel.Info, "EchoCommand Created");
     }

@@ -3,7 +3,7 @@
 /// </summary>
 public class Cls : Command
 {
-    public Cls() : base("cls", "clears console screen")
+    public Cls() : base("cls (alias : clear)", "clears console screen")
     {
         Logger.Log(Logger.LogLevel.Info, "ClsCommand Created");
     }

@@ -3,7 +3,7 @@
 /// </summary>
 public class Pause : Command
 {
-    public Pause() : base("pause", "pauses the shell environment")
+    public Pause() : base("pause (alias : p)", "pauses the shell environment")
     {
         Logger.Log(Logger.LogLevel.Info, "PauseCommand Created");
     }

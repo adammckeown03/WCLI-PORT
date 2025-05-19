@@ -5,7 +5,7 @@ public class Help : Command
 {
     private readonly BuiltInManager _manager;
 
-    public Help(BuiltInManager manager) : base("help", "displays all available built-in commands")
+    public Help(BuiltInManager manager) : base("help (alias : h)", "displays all available built-in commands")
     {
         _manager = manager;
         Logger.Log(Logger.LogLevel.Info, "EchoCommand Created");
@@ -17,7 +17,7 @@ public class Help : Command
 
         foreach (var summary in _manager.GetCommandSummaries())
         {
-            Console.WriteLine($"{summary.Name,-21} {summary.Description}");
+            Console.WriteLine($"{summary.Name,-25} {summary.Description}");
         }
         Logger.Log(Logger.LogLevel.Info, "HelpCommand Executed");
     }

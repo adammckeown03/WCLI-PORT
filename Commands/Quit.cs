@@ -5,7 +5,7 @@ public class Quit : Command
 {
     private readonly IShellController _controller;
 
-    public Quit(IShellController controller) : base("quit", "exits the shell environment")
+    public Quit(IShellController controller) : base("quit (alias : q)", "exits the shell environment")
     {
         _controller = controller;
         Logger.Log(Logger.LogLevel.Info, "QuitCommand Created");

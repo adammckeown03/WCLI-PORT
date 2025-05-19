@@ -3,7 +3,7 @@
 /// </summary>
 public class More : FileCommand
 {
-    public More() : base("more", "displays 20 lines of output from text file")
+    public More() : base("more (alias : m)", "displays 20 lines of output from text file")
     {
         Logger.Log(Logger.LogLevel.Info, "More Command Created");
     }
