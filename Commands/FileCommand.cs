@@ -6,18 +6,24 @@ public abstract class FileCommand(string name, string description) : Command(nam
     private const int MaxLines = 20;
     private const int MaxAllowedSize = 5 * 1024 * 1024;
 
-    private StreamReader _file = null!;
+    private StreamReader _file = new StreamReader(new MemoryStream());
     private long _size;
     private int _lineCount;
-    private string _line = null!;
 
     protected void PrintFile(string path)
     {
         OpenFile(path);
 
-        while ((_line = _file.ReadLine()!) != null)
+        while (true)
         {
-            Console.WriteLine(_line);
+            var lineRaw = _file.ReadLine();
+            if (lineRaw == null)
+            {
+                break;
+            }
+
+            string line = lineRaw;
+            Console.WriteLine(line);
         }
         CloseFile();
     }
@@ -26,9 +32,16 @@ public abstract class FileCommand(string name, string description) : Command(nam
     {
         OpenFile(path);
 
-        while ((_line = _file.ReadLine()!) != null)
+        while (true)
         {
-            Console.WriteLine(_line);
+            var lineRaw = _file.ReadLine();
+            if (lineRaw == null)
+            {
+                break;
+            }
+
+            string line = lineRaw;
+            Console.WriteLine(line);
 
             if (++_lineCount % MaxLines == 0)
             {
@@ -37,6 +50,7 @@ public abstract class FileCommand(string name, string description) : Command(nam
                 Console.ReadKey();
             }
         }
+
         if (_lineCount == 0)
         {
             Logger.LogError($"File is empty or unreadable: {path}");

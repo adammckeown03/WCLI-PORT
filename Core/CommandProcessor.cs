@@ -29,7 +29,7 @@ public class CommandProcessor
             else if (_manager.IsBuiltIn(cmdName))
             {
                 var cmd = _manager.GetCommand(cmdName);
-                if (cmd != null)
+                if (true)
                 {
                     cmd.Execute(args);
                 }
@@ -38,7 +38,7 @@ public class CommandProcessor
             else
             {
                 Logger.LogError($"'{cmdName}' is not recognised as an internal command, " +
-                                        $"operable program or batch file.\nType 'help' for usable commands.");
+                                $"operable program or batch file.\nType 'help' for usable commands.");
             }
         }
         else
@@ -70,7 +70,7 @@ public class CommandProcessor
         var commandHandled = false;
         var chain = config.GetCommandChain(name).ToList();
 
-        if (chain.Count != 0)
+        if (chain.Count > 0)
         {
             foreach (var cmd in chain)
             {

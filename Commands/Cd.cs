@@ -18,7 +18,7 @@ public class Cd : Command
             {
                 if (path == ".")
                 {
-                    path = Path.GetDirectoryName(Directory.GetCurrentDirectory()) ?? Directory.GetCurrentDirectory();
+                    path = Path.GetDirectoryName(Directory.GetCurrentDirectory());
                 }
 
                 if (Directory.Exists(path))

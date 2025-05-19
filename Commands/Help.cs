@@ -15,9 +15,9 @@ public class Help : Command
     {
         Console.WriteLine("\nBUILT-IN COMMANDS\n==================");
 
-        foreach (var summary in _manager.GetCommandSummaries())
+        foreach (var (name, description) in _manager.GetCommandSummaries())
         {
-            Console.WriteLine($"{summary.Name,-25} {summary.Description}");
+            Console.WriteLine($"{name,-25} {description}");
         }
         Logger.Log(Logger.LogLevel.Info, "HelpCommand Executed");
     }

@@ -3,9 +3,7 @@
 /// </summary>
 public class BuiltInManager
 {
-    public readonly record struct CommandSummary(string Name, string Description);
-
-    private readonly SortedDictionary<string, Command> _registry = new SortedDictionary<string, Command>();
+    private readonly IDictionary<string, Command> _registry = new SortedDictionary<string, Command>();
 
     public BuiltInManager()
     {
@@ -30,9 +28,9 @@ public class BuiltInManager
         return command ?? throw new InvalidOperationException();
     }
 
-    public IEnumerable<CommandSummary> GetCommandSummaries()
+    public IEnumerable<(string Name, string Description)> GetCommandSummaries()
     {
-        return _registry.Values.Select(cmd => new CommandSummary(cmd.Name, cmd.Description));
+        return _registry.Values.Select(cmd => (cmd.Name, cmd.Description));
     }
 
     public void RegisterCommand(string name, Command command)
