@@ -66,7 +66,7 @@ public class Logger
     public static void LogError(string message)
     {
         var timestamp = ShellUtils.GetTimestamp();
-        var levelTag = "[Error]";
+        const string levelTag = "[Error]";
         var logMessage = $"{timestamp} {levelTag} | {message}";
 
         if (_isInitialised)

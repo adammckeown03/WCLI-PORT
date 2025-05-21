@@ -29,10 +29,7 @@ public class CommandProcessor
             else if (_manager.IsBuiltIn(cmdName))
             {
                 var cmd = _manager.GetCommand(cmdName);
-                if (true)
-                {
-                    cmd.Execute(args);
-                }
+                cmd.Execute(args);
                 commandHandled = true;
             }
             else

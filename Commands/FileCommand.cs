@@ -16,14 +16,15 @@ public abstract class FileCommand(string name, string description) : Command(nam
 
         while (true)
         {
-            var lineRaw = _file.ReadLine();
-            if (lineRaw == null)
+            var line = _file.ReadLine();
+            if (line != null)
+            {
+                Console.WriteLine(line);
+            }
+            else
             {
                 break;
             }
-
-            string line = lineRaw;
-            Console.WriteLine(line);
         }
         CloseFile();
     }
@@ -34,20 +35,21 @@ public abstract class FileCommand(string name, string description) : Command(nam
 
         while (true)
         {
-            var lineRaw = _file.ReadLine();
-            if (lineRaw == null)
+            var line = _file.ReadLine();
+            if (line != null)
+            {
+                Console.WriteLine(line);
+
+                if (++_lineCount % MaxLines == 0)
+                {
+                    Console.WriteLine("-- More -- (press Enter to continue)");
+                    Console.Out.Flush();
+                    Console.ReadKey();
+                }
+            }
+            else
             {
                 break;
-            }
-
-            string line = lineRaw;
-            Console.WriteLine(line);
-
-            if (++_lineCount % MaxLines == 0)
-            {
-                Console.WriteLine("-- More -- (press Enter to continue)");
-                Console.Out.Flush();
-                Console.ReadKey();
             }
         }
 
