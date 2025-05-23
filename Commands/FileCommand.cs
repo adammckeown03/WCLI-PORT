@@ -12,55 +12,57 @@ public abstract class FileCommand(string name, string description) : Command(nam
 
     protected void PrintFile(string path)
     {
-        OpenFile(path);
-
-        while (true)
+        if (OpenFile(path))
         {
-            var line = _file.ReadLine();
-            if (line != null)
+            while (true)
             {
-                Console.WriteLine(line);
+                var line = _file.ReadLine();
+                if (line != null)
+                {
+                    Console.WriteLine(line);
+                }
+                else
+                {
+                    break;
+                }
             }
-            else
-            {
-                break;
-            }
+            CloseFile();
         }
-        CloseFile();
     }
 
     protected void PrintPaged(string path)
     {
-        OpenFile(path);
-
-        while (true)
+        if (OpenFile(path))
         {
-            var line = _file.ReadLine();
-            if (line != null)
+            while (true)
             {
-                Console.WriteLine(line);
-
-                if (++_lineCount % MaxLines == 0)
+                var line = _file.ReadLine();
+                if (line != null)
                 {
-                    Console.WriteLine("-- More -- (press Enter to continue)");
-                    Console.Out.Flush();
-                    Console.ReadKey();
+                    Console.WriteLine(line);
+
+                    if (++_lineCount % MaxLines == 0)
+                    {
+                        Console.WriteLine("-- More -- (press Enter to continue)");
+                        Console.Out.Flush();
+                        Console.ReadKey();
+                    }
+                }
+                else
+                {
+                    break;
                 }
             }
-            else
-            {
-                break;
-            }
-        }
 
-        if (_lineCount == 0)
-        {
-            Logger.LogError($"File is empty or unreadable: {path}");
+            if (_lineCount == 0)
+            {
+                Logger.LogError($"File is empty or unreadable: {path}");
+            }
+            CloseFile();
         }
-        CloseFile();
     }
 
-    private void OpenFile(string path)
+    private bool OpenFile(string path)
     {
         var fileOpened = false;
 
@@ -95,6 +97,8 @@ public abstract class FileCommand(string name, string description) : Command(nam
         {
             Logger.Log(Logger.LogLevel.Warning, "OpenFile failed or was skipped");
         }
+
+        return fileOpened;
     }
 
     private void CloseFile()
