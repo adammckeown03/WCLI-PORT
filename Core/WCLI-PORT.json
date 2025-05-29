@@ -1,0 +1,29 @@
+{
+  "Version": "1.0.0",
+  "TextColour": "Green",
+  "BackgroundColour": "Black",
+  "ConfigPathYaml": "WCLI-PORT.yaml",
+  "ConfigPathJson": "WCLI-PORT.json",
+  "LogPath": "WCLI-PORT.log",
+  "Aliases": {
+    "clear": "cls",
+    "e": "echo",
+    "h": "help",
+    "m": "more",
+    "p": "pause",
+    "q": "quit",
+    "t": "type",
+    "who": "whoami"
+  },
+  "Chains": {
+    "bye": [
+      "echo Thanks for using MyShell!",
+      "quit"
+    ],
+    "hello": [
+      "cls",
+      "echo Welcome to MyShell!",
+      "help"
+    ]
+  }
+}
